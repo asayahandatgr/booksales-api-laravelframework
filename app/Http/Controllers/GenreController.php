@@ -8,6 +8,12 @@ class GenreController extends Controller
 {
     public function index() {
     $genres = Genre::all();
-    return view('genre.index', compact('genres'));
+
+    return response()->json([
+        "success" => true,
+        "message" => "Get All Resource Genre",
+        "data" => $genres
+    ], 200);
+    // return view('genre.index', compact('genres'));
 }
 }

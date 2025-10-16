@@ -10,6 +10,12 @@ class BookController extends Controller
      public function index()
     {
         $books = Book::with(['author', 'genre'])->get();
-        return view('books.index', compact('books'));
+
+        return response()->json([
+            "success" => true,
+            "message" => "Get All Resource Book",
+            "data" => $books
+    ], 200);
+        // return view('books.index', compact('books'));
     }
 }

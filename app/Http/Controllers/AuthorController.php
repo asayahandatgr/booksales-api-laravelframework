@@ -8,6 +8,12 @@ class AuthorController extends Controller
 {
     public function index() {
     $authors = Author::all();
-    return view('author.index', compact('authors'));
+
+    return response()->json([
+        "success" => true,
+        "message" => "Get All Resource Author",
+        "data" => $authors
+    ], 200);
+    // return view('author.index', compact('authors'));
 }
 }
