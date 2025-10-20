@@ -38,4 +38,71 @@ class BookController extends Controller
             "data" => $book
         ], 201);
     }
+
+    public function show($id)
+    {
+        $book = Book::with(['author', 'genre'])->find($id);
+
+        if (!$book) {
+            return response()->json([
+                "success" => false,
+                "message" => "Book Not Found"
+            ], 404);
+        }
+
+        return response()->json([
+            "success" => true,
+            "message" => "Show Resource Book",
+            "data" => $book
+        ], 200);
+    }
+
+    public function update(Request $request, $id)
+    {
+        $book = Book::find($id);
+
+        if (!$book) {
+            return response()->json([
+                "success" => false,
+                "message" => "Book Not Found"
+            ], 404);
+        }
+
+        $request->validate([
+            'title' => 'string|max:255',
+            'description' => 'string',
+            'price' => 'numeric',
+            'stock' => 'integer',
+            'cover_photo' => 'string',
+            'genre_id' => 'exists:genres,id',
+            'author_id' => 'exists:authors,id',
+        ]);
+
+        $book->update($request->all());
+
+        return response()->json([
+            "success" => true,
+            "message" => "Book Updated Successfully",
+            "data" => $book
+        ], 200);
+    }
+
+    public function destroy($id)
+    {
+        $book = Book::find($id);
+
+        if (!$book) {
+            return response()->json([
+                "success" => false,
+                "message" => "Book Not Found"
+            ], 404);
+        }
+
+        $book->delete();
+
+        return response()->json([
+            "success" => true,
+            "message" => "Book Deleted Successfully"
+        ], 200);
+    }
 }
