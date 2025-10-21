@@ -1,5 +1,6 @@
 <?php
 
+use App\Http\Controllers\AuthController;
 use App\Http\Controllers\AuthorController;
 use App\Http\Controllers\BookController;
 use App\Http\Controllers\GenreController;
@@ -19,8 +20,22 @@ Route::get('/user', function (Request $request) {
 // Route::get('/books', [BookController::class, 'index'])->name('books.index');
 // Route::post('/books', [BookController::class, 'store']); 
 
-Route::apiResource('genre', GenreController::class);
-Route::apiResource('author', AuthorController::class);
-Route::apiResource('books', BookController::class);
+Route::apiResource('genre', GenreController::class)->only(['index', 'show']);
+Route::apiResource('author', AuthorController::class)->only(['index', 'show']);
+Route::apiResource('books', BookController::class)->only(['index', 'show']);
+
+Route::middleware(['auth:api'])->group(function () {
+
+    Route::middleware(['role:admin'])->group(function () {
+        Route::apiResource('genre', GenreController::class)->only(['store', 'update', 'destroy']);
+        Route::apiResource('author', AuthorController::class)->only(['store', 'update', 'destroy']);
+        Route::apiResource('books', BookController::class)->only(['store', 'update', 'destroy']);
+    });
+
+});
+
+Route::post('/register', [AuthController::class, 'register']);
+Route::post('/login', [AuthController::class, 'login']);
+Route::post('/logout', [AuthController::class, 'logout'])->middleware('auth:api');
 
 

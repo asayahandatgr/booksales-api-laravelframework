@@ -94,5 +94,5 @@ class AuthorController extends Controller
             "success" => true,
             "message" => "Author Deleted Successfully"
         ], 200);
-    }
+    }   
 }
