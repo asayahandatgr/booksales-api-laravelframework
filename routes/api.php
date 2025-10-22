@@ -4,6 +4,7 @@ use App\Http\Controllers\AuthController;
 use App\Http\Controllers\AuthorController;
 use App\Http\Controllers\BookController;
 use App\Http\Controllers\GenreController;
+use App\Http\Controllers\TransactionController;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Route;
 
@@ -30,6 +31,12 @@ Route::middleware(['auth:api'])->group(function () {
         Route::apiResource('genre', GenreController::class)->only(['store', 'update', 'destroy']);
         Route::apiResource('author', AuthorController::class)->only(['store', 'update', 'destroy']);
         Route::apiResource('books', BookController::class)->only(['store', 'update', 'destroy']);
+        Route::apiResource('transactions', TransactionController::class)->only(['index', 'destroy']);
+    });
+
+    Route::middleware(['role:customer'])->group(function () {
+        Route::apiResource('transactions', TransactionController::class)->only(['store', 'show', 'update']);
+
     });
 
 });
